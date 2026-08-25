@@ -14,6 +14,10 @@
     // routes of DESIGN.md §7 will live. Setting it to "single-page-application"
     // would serve index.html for /api/* too.
   },
+  "routes": [{
+    "pattern": "salmon.cafe",
+    "custom_domain": true  
+  }],
   "observability": {
     "enabled": true
   }
