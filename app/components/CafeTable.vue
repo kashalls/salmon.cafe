@@ -65,7 +65,7 @@ const label = computed(() => {
   >
     <div class="table__top grid aspect-square place-items-center bg-ink p-[2px] pixel-round">
       <div class="relative grid size-full place-items-center bg-cream pixel-round text-ink">
-        <SeatPips class="table__seats text-ink-soft" :count="table.seats" />
+        <SeatPips class="table__seats text-ink" :count="table.seats" />
         <span v-if="table.dirty" class="table__mess absolute">🍽️</span>
       </div>
     </div>
@@ -127,10 +127,11 @@ const label = computed(() => {
   filter: drop-shadow(0 4px 0 rgb(0 0 0 / 0.32));
 }
 
+/* Same pip language as the door badge, just scaled to the board. */
 .table__seats {
-  --pip: max(5px, calc(0.62 * var(--u)));
-  --pip-gap: max(2px, calc(0.22 * var(--u)));
-  opacity: 0.55;
+  --pip: max(6px, calc(0.62 * var(--u)));
+  --pip-gap: max(2px, calc(0.2 * var(--u)));
+  opacity: 0.7;
 }
 
 .table__mess {

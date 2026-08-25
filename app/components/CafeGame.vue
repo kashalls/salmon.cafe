@@ -304,7 +304,7 @@ onBeforeUnmount(() => {
  * only bites below a ~460px board, where pure scaling would stop being usable.
  */
 .guest__party {
-  --pip: 4px;
+  --pip: 5px;
   --pip-gap: 2px;
   box-shadow: 0 0 0 2px var(--color-ink);
 }
