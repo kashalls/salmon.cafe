@@ -134,11 +134,15 @@ onBeforeUnmount(() => {
                 :patience="c.patience"
                 :size="DOOR_FISH"
               />
-              <span
-                class="absolute right-1.5 top-1 text-[0.62rem] font-semibold text-white/75"
-              >
-                {{ c.species.size }}
-              </span>
+              <!--
+                Reads as a quantity, not a label. A bare "2" beside an
+                eight-block patience meter gets counted as the meter.
+              -->
+              <!-- Same pips as the tables: match the party to a table that fits. -->
+              <SeatPips
+                class="guest__party absolute right-0.5 top-0.5 bg-cream px-1 py-0.5 text-ink"
+                :count="c.species.size"
+              />
               <PatienceMeter
                 class="w-4/5"
                 :value="c.patience"
@@ -299,6 +303,12 @@ onBeforeUnmount(() => {
  * whole floor scales with its own width instead of reflowing. The floor value
  * only bites below a ~460px board, where pure scaling would stop being usable.
  */
+.guest__party {
+  --pip: 4px;
+  --pip-gap: 2px;
+  box-shadow: 0 0 0 2px var(--color-ink);
+}
+
 .floor {
   container-type: size;
   min-width: 0;

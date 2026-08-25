@@ -65,7 +65,7 @@ const label = computed(() => {
   >
     <div class="table__top grid aspect-square place-items-center bg-ink p-[2px] pixel-round">
       <div class="relative grid size-full place-items-center bg-cream pixel-round text-ink">
-        <span class="table__seats font-semibold text-ink-soft">{{ table.seats }}</span>
+        <SeatPips class="table__seats text-ink-soft" :count="table.seats" />
         <span v-if="table.dirty" class="table__mess absolute">🍽️</span>
       </div>
     </div>
@@ -128,7 +128,9 @@ const label = computed(() => {
 }
 
 .table__seats {
-  font-size: max(10px, calc(1.41 * var(--u)));
+  --pip: max(5px, calc(0.62 * var(--u)));
+  --pip-gap: max(2px, calc(0.22 * var(--u)));
+  opacity: 0.55;
 }
 
 .table__mess {

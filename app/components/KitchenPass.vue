@@ -42,7 +42,7 @@ function press(event: PointerEvent, item: MenuItem) {
             {{ item.name }}
           </span>
           <span
-            class="pointer-events-none text-[clamp(0.64rem,1.4vw,0.74rem)] text-ink-soft"
+            class="pointer-events-none text-[clamp(0.78rem,1.7vw,0.9rem)] text-ink-soft"
           >
             ${{ item.basePrice }}
           </span>

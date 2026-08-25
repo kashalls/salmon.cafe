@@ -25,7 +25,7 @@ function day(at: string): string {
         :key="`${score.at}-${i}`"
         class="board__row grid items-baseline gap-2 px-1.5 py-1 tabular-nums"
         :class="[
-          compact ? 'text-[0.62rem]' : 'text-[0.78rem]',
+          compact ? 'text-[0.74rem]' : 'text-[0.86rem]',
           i + 1 === highlight ? 'board__row--you' : i % 2 ? 'bg-black/5' : '',
         ]"
       >
