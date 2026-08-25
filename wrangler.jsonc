@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "salmon-cafe",
+  // Nitro's cloudflare-module preset emits exactly these two paths.
+  "main": ".output/server/index.mjs",
+  "compatibility_date": "2026-08-24",
+  // Nitro's server bundle reaches for node builtins.
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".output/public",
+    "binding": "ASSETS"
+    // `not_found_handling` is deliberately left at its default of "none": an
+    // unmatched path falls through to the Worker, which is where the Nitro
+    // routes of DESIGN.md §7 will live. Setting it to "single-page-application"
+    // would serve index.html for /api/* too.
+  },
+  "observability": {
+    "enabled": true
+  }
+}

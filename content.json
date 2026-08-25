@@ -1,0 +1,121 @@
+{
+  "menu": [
+    {
+      "id": "kelp-latte",
+      "name": "Kelp Latte",
+      "basePrice": 4
+    },
+    {
+      "id": "plankton-pastry",
+      "name": "Plankton Pastry",
+      "basePrice": 3
+    },
+    {
+      "id": "krill-croissant",
+      "name": "Krill Croissant",
+      "basePrice": 5
+    },
+    {
+      "id": "seagrass-salad",
+      "name": "Seagrass Salad",
+      "basePrice": 6
+    },
+    {
+      "id": "brine-espresso",
+      "name": "Brine Espresso",
+      "basePrice": 3
+    },
+    {
+      "id": "roe-tart",
+      "name": "Roe Tart",
+      "basePrice": 7
+    }
+  ],
+  "species": [
+    {
+      "id": "salmon",
+      "name": "Salmon",
+      "size": 1,
+      "patience": {
+        "queued": 29,
+        "awaitingFood": 39,
+        "paying": 18
+      },
+      "decideTime": 2.5,
+      "eatTime": 9,
+      "orderSize": [
+        1,
+        2
+      ],
+      "generosity": 0.3
+    },
+    {
+      "id": "flounder",
+      "name": "Flounder",
+      "size": 1,
+      "patience": {
+        "queued": 39,
+        "awaitingFood": 55,
+        "paying": 26
+      },
+      "decideTime": 4,
+      "eatTime": 12,
+      "orderSize": [
+        1,
+        2
+      ],
+      "generosity": 0.25
+    },
+    {
+      "id": "pufferfish",
+      "name": "Pufferfish",
+      "size": 1,
+      "patience": {
+        "queued": 16,
+        "awaitingFood": 21,
+        "paying": 12
+      },
+      "decideTime": 1.5,
+      "eatTime": 6,
+      "orderSize": [
+        1,
+        3
+      ],
+      "generosity": 0.55
+    },
+    {
+      "id": "eel",
+      "name": "Eel",
+      "size": 2,
+      "patience": {
+        "queued": 20,
+        "awaitingFood": 27,
+        "paying": 14
+      },
+      "decideTime": 2,
+      "eatTime": 8,
+      "orderSize": [
+        2,
+        3
+      ],
+      "generosity": 0.45
+    },
+    {
+      "id": "sardines",
+      "name": "Sardine School",
+      "size": 4,
+      "patience": {
+        "queued": 34,
+        "awaitingFood": 44,
+        "paying": 21
+      },
+      "decideTime": 5,
+      "eatTime": 11,
+      "orderSize": [
+        2,
+        4
+      ],
+      "generosity": 0.35
+    }
+  ]
+}

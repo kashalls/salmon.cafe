@@ -1,0 +1,167 @@
+@import 'tailwindcss';
+@import '@nuxt/ui';
+
+/*
+ * salmon.cafe — a warm cafe at the bottom of a cold sea.
+ *
+ * Nuxt UI drives the chrome; these tokens are what make it look like a cafe
+ * rather than a dashboard. `coral` is wired up as the primary colour in
+ * app.config.ts, so buttons and focus rings pick it up for free.
+ */
+@theme {
+  --font-sans: 'Pixelify Sans', ui-monospace, 'Courier New', monospace;
+  --font-display: 'Press Start 2P', 'Pixelify Sans', ui-monospace, monospace;
+
+  --color-coral-50: #fef4f1;
+  --color-coral-100: #fde7e0;
+  --color-coral-200: #fbcdbf;
+  --color-coral-300: #f7ab94;
+  --color-coral-400: #f28e6f;
+  --color-coral-500: #ef7a5a;
+  --color-coral-600: #d55f40;
+  --color-coral-700: #b24a2f;
+  --color-coral-800: #8f3d29;
+  --color-coral-900: #743527;
+  --color-coral-950: #3f1811;
+
+  --color-sea-deep: #0d3b46;
+  --color-sea: #14515e;
+  --color-sea-light: #1c6b78;
+  --color-sand: #f3e3c8;
+  --color-sand-dark: #e0c9a4;
+  --color-cream: #fffaf0;
+  --color-ink: #23201c;
+  --color-ink-soft: #6d6459;
+  --color-kelp: #4f9d69;
+  --color-cafe-amber: #eeb340;
+
+  /* The floor, as tokens, so the night shift can repaint it. */
+  --color-floor-1: #9c8461;
+  --color-floor-2: #8e7756;
+  --color-floor-3: #7f6a4b;
+  --color-floor-4: #6f5c40;
+  --color-water-1: #1c6b78;
+  --color-water-2: #14515e;
+  --color-water-3: #10454f;
+  --color-water-4: #0d3b46;
+
+  /* Nothing in a pixel game has a radius. */
+  --radius-cafe: 0px;
+  --radius-cafe-lg: 0px;
+
+  /* Hard offset shadow, no blur: a blurred edge is the one thing that reads as
+     "not pixel art" no matter how good the sprites are. */
+  --shadow-cafe: 0 4px 0 rgb(0 0 0 / 0.32);
+}
+
+/*
+ * Nuxt UI ships a dashboard palette: white surfaces and a cold near-black
+ * (stone-900) for text. Point its surface tokens at the cafe's cream and warm
+ * ink so cards, buttons, and badges look like they belong in the room.
+ */
+:root {
+  --ui-bg: var(--color-cream);
+  --ui-bg-muted: #f7ecdb;
+  --ui-bg-elevated: #f0e2cd;
+  --ui-text: var(--color-ink);
+  --ui-text-toned: var(--color-ink-soft);
+  --ui-text-muted: var(--color-ink-soft);
+  --ui-text-dimmed: #8d8478;
+  --ui-text-highlighted: var(--color-ink);
+  --ui-border: #e4d6bf;
+  --ui-border-muted: #ece0cc;
+  --ui-border-accented: #d8c6a8;
+}
+
+/*
+ * A hard 2px outline plus a stepped bevel — the whole pixel-UI vocabulary in one
+ * utility. Deliberately not clip-path: tables and cards have children that
+ * overflow them on purpose.
+ */
+@utility pixel-box {
+  border-radius: 0;
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.5),
+    inset 0 -3px 0 rgb(0 0 0 / 0.14),
+    0 0 0 2px var(--color-ink),
+    var(--shadow-cafe);
+}
+
+@utility pixel-sunken {
+  border-radius: 0;
+  box-shadow:
+    inset 0 2px 0 rgb(0 0 0 / 0.28),
+    0 0 0 2px var(--color-ink);
+}
+
+/** A pixel-round table: an octagon, the way a low-res circle is actually drawn. */
+@utility pixel-round {
+  border-radius: 0;
+  clip-path: polygon(
+    32% 0,
+    68% 0,
+    100% 32%,
+    100% 68%,
+    68% 100%,
+    32% 100%,
+    0 68%,
+    0 32%
+  );
+}
+
+/*
+ * Night shift. Every utility compiles to var(--color-…), so redefining the
+ * tokens repaints the whole game — Nuxt UI's cards and buttons included, since
+ * the --ui-* tokens point here too. No component knows what time it is.
+ */
+[data-shift='night'] {
+  --color-water-1: #0f4350;
+  --color-water-2: #0a2f3a;
+  --color-water-3: #07242d;
+  --color-water-4: #051d26;
+
+  --color-floor-1: #6d5940;
+  --color-floor-2: #5e4c36;
+  --color-floor-3: #4f402d;
+  --color-floor-4: #403324;
+
+  /* Lamplight, not daylight: the pale surfaces warm up and dim slightly. */
+  --color-cream: #f7e8cb;
+  --color-sand: #e9d6b2;
+  --color-sand-dark: #d3bb92;
+  --color-ink: #1b1712;
+  --color-ink-soft: #6b6050;
+  --color-cafe-amber: #ffc85c;
+  --color-kelp: #59ac72;
+
+  --ui-bg: var(--color-cream);
+  --ui-bg-muted: #f0dfc0;
+  --ui-bg-elevated: #e7d4b3;
+  --ui-border: #d9c4a1;
+}
+
+@layer base {
+  body {
+    /* Hard stops, not smooth gradients: banding is the point. */
+    background:
+      repeating-conic-gradient(rgb(255 255 255 / 0.03) 0% 25%, transparent 0% 50%)
+        0 0 / 8px 8px,
+      radial-gradient(
+        120% 90% at 50% 0%,
+        var(--color-water-1) 0 26%,
+        var(--color-water-2) 26% 58%,
+        var(--color-water-3) 58% 80%,
+        var(--color-water-4) 80%
+      );
+    background-attachment: fixed;
+    /*
+     * The page itself is deep water, so the default has to be light. Every pale
+     * surface — the HUD, the pass, cards — sets `text-ink` for itself. Leaving
+     * this dark is what puts near-black text on a dark background.
+     */
+    color: var(--color-cream);
+    min-height: 100dvh;
+    overscroll-behavior: none;
+    -webkit-font-smoothing: antialiased;
+  }
+}
