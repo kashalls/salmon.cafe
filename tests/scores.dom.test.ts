@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
-import { beforeEach, describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
+import { withMemoryStorage } from './helpers/storage'
 import {
-  clearScores,
   loadScores,
   saveScores,
   SCORES_KEY,
@@ -21,7 +21,7 @@ function score(money: number, difficulty: Score['difficulty'] = 'regular'): Scor
 }
 
 describe('leaderboard storage', () => {
-  beforeEach(() => clearScores())
+  withMemoryStorage()
 
   it('round-trips a table of scores', () => {
     saveScores([score(300), score(100)])
@@ -67,11 +67,15 @@ describe('leaderboard storage', () => {
   })
 
   it('does not break a shift when storage refuses to write', () => {
-    const original = Storage.prototype.setItem
-    Storage.prototype.setItem = () => {
-      throw new Error('QuotaExceededError')
-    }
+    vi.stubGlobal('localStorage', {
+      getItem: () => null,
+      setItem: () => {
+        throw new Error('QuotaExceededError')
+      },
+      removeItem: () => {},
+    })
+
     expect(() => saveScores([score(10)])).not.toThrow()
-    Storage.prototype.setItem = original
+    expect(loadScores()).toEqual([])
   })
 })

@@ -266,13 +266,20 @@ onBeforeUnmount(() => {
   min-height: 480px;
   margin-inline: auto;
   grid-template-rows: auto minmax(0, 1fr) auto auto;
+  /*
+   * Grid items default to `min-width: auto`, which is min-content. Without this
+   * the widest thing on the board sets a floor for the whole page and a phone
+   * scrolls sideways instead of fitting.
+   */
+  min-width: 0;
 }
 
 .stage {
   display: grid;
   /* The door holds three fish now, so it does not need a wide column. */
-  grid-template-columns: clamp(76px, 8.5%, 106px) 1fr;
+  grid-template-columns: clamp(76px, 8.5%, 106px) minmax(0, 1fr);
   min-height: 0;
+  min-width: 0;
 }
 
 .door {
@@ -294,6 +301,7 @@ onBeforeUnmount(() => {
  */
 .floor {
   container-type: size;
+  min-width: 0;
   height: 100%;
   /*
    * No fixed aspect any more — the floor takes the whole box. The board unit is
@@ -340,7 +348,7 @@ onBeforeUnmount(() => {
 }
 
 .fx--board {
-  font-size: calc(1.6 * var(--u));
+  font-size: max(12px, calc(1.6 * var(--u)));
 }
 
 /* Bright enough to read over deep clay. */
@@ -379,8 +387,8 @@ onBeforeUnmount(() => {
 /* Portrait: the door stops being a column and becomes a strip over the floor. */
 @media (max-width: 700px) {
   .stage {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
   }
 
   .door__list {
@@ -393,6 +401,13 @@ onBeforeUnmount(() => {
 
   .floor {
     min-height: 300px;
+  }
+}
+
+/* Short phone: let the floor be smaller rather than push the pass off-screen. */
+@media (max-width: 700px) and (max-height: 760px) {
+  .floor {
+    min-height: 210px;
   }
 }
 </style>

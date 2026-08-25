@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   compareScores,
   insertScore,
@@ -91,7 +91,12 @@ describe('ranking', () => {
 })
 
 describe('without storage', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
   it('reads as empty and writes without throwing', () => {
+    // What the server sees: no storage object at all.
+    vi.stubGlobal('localStorage', undefined)
+
     expect(typeof localStorage).toBe('undefined')
     expect(loadScores()).toEqual([])
     expect(() => saveScores([score(10)])).not.toThrow()

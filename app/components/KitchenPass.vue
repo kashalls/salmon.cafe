@@ -15,8 +15,8 @@ function press(event: PointerEvent, item: MenuItem) {
   >
     <div class="absolute inset-x-3 top-1.5 h-[3px] bg-white/20" />
 
-    <ul class="flex list-none gap-2 overflow-x-auto p-0 [scrollbar-width:thin]">
-      <li v-for="item in menu" :key="item.id" class="min-w-[84px] max-w-[190px] flex-1">
+    <ul class="pass__items list-none gap-2 p-0">
+      <li v-for="item in menu" :key="item.id" class="pass__slot">
         <button
           class="plate pixel-box grid w-full touch-none justify-items-center gap-1 px-1.5 pb-2.5 pt-3 text-ink"
           :class="{
@@ -33,7 +33,7 @@ function press(event: PointerEvent, item: MenuItem) {
           @pointerup="carry.release($event)"
           @pointercancel="carry.cancel()"
         >
-          <span class="pointer-events-none text-[clamp(1.6rem,3.6vw,2.2rem)] leading-none">
+          <span class="plate__icon pointer-events-none text-[clamp(1.6rem,3.6vw,2.2rem)] leading-none">
             {{ look(item.id).icon }}
           </span>
           <span
@@ -53,6 +53,39 @@ function press(event: PointerEvent, item: MenuItem) {
 </template>
 
 <style scoped>
+/*
+ * The pass wraps; it never scrolls sideways.
+ *
+ * Two reasons. Every plate sets `touch-action: none` so dragging works, which
+ * also swallows the pan gesture — a scrolling strip leaves the last items
+ * unreachable on a touch screen. And a row of six 84px plates gives this
+ * subtree a 568px min-content width, which every ancestor grid item inherits
+ * through `min-width: auto` and which pushed the whole page wider than the
+ * phone. `min-width: 0` keeps that from escaping again.
+ */
+.pass__items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(88px, 160px));
+  justify-content: center;
+  min-width: 0;
+}
+
+.pass__slot {
+  min-width: 0;
+}
+
+/* A short phone cannot afford two full rows of plates and a playable floor. */
+@media (max-width: 700px) and (max-height: 760px) {
+  .plate {
+    padding: 6px 4px 5px;
+    gap: 0;
+  }
+
+  .plate :deep(.plate__icon) {
+    font-size: 1.5rem;
+  }
+}
+
 .pass {
   background:
     repeating-linear-gradient(

@@ -22,7 +22,7 @@ const marks = computed(() => {
 </script>
 
 <template>
-  <div class="bubble relative flex bg-cream pixel-box">
+  <div class="bubble relative flex flex-wrap justify-center bg-cream pixel-box">
     <span
       v-for="(mark, i) in marks"
       :key="`${mark.id}-${i}`"
@@ -37,9 +37,19 @@ const marks = computed(() => {
 </template>
 
 <style scoped>
+/*
+ * The tiles have a legibility floor: what a fish is asking for is information,
+ * not decoration, and on a phone the board unit bottoms out at 5.2px, which
+ * would render each item as an unreadable 18px tile with an 11px glyph.
+ *
+ * A floored tile could then run a long order off the edge of the floor, so the
+ * ticket wraps rather than growing sideways.
+ */
 .bubble {
   gap: calc(0.47 * var(--u, 8.5px));
   padding: calc(0.7 * var(--u, 8.5px));
+  /* Wide enough for four tiles in a row where the board has the room. */
+  max-width: calc(17.5 * var(--u, 8.5px));
 }
 
 /* A stepped tail, drawn as two stacked blocks rather than a rotated square. */
@@ -67,10 +77,23 @@ const marks = computed(() => {
 }
 
 .bubble__item {
-  width: calc(3.4 * var(--u, 8.5px));
-  height: calc(3.4 * var(--u, 8.5px));
-  font-size: calc(2.05 * var(--u, 8.5px));
+  width: max(24px, calc(3.4 * var(--u, 8.5px)));
+  height: max(24px, calc(3.4 * var(--u, 8.5px)));
+  font-size: max(15px, calc(2.05 * var(--u, 8.5px)));
   background: color-mix(in srgb, var(--tint) 80%, white);
   box-shadow: inset 0 0 0 2px var(--color-ink);
+}
+
+/* A short phone cannot spare the height for a second row of tiles. */
+@media (max-width: 700px) and (max-height: 800px) {
+  .bubble {
+    max-width: max(104px, calc(16 * var(--u, 8.5px)));
+  }
+
+  .bubble__item {
+    width: max(21px, calc(3.4 * var(--u, 8.5px)));
+    height: max(21px, calc(3.4 * var(--u, 8.5px)));
+    font-size: max(13px, calc(2.05 * var(--u, 8.5px)));
+  }
 }
 </style>

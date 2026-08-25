@@ -141,6 +141,19 @@
 }
 
 @layer base {
+  /*
+   * Anything you drag or tap in the game: a long press should start a drag, not
+   * a text selection or Android's context menu, and taps should not flash the
+   * grey highlight box.
+   */
+  [data-source],
+  [data-drop] {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     /* Hard stops, not smooth gradients: banding is the point. */
     background:

@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest'
+import { withMemoryStorage } from './helpers/storage'
 import { useLeaderboard } from '../app/composables/useLeaderboard'
 import { loadScores, type Score } from '../app/utils/scores'
 
@@ -16,6 +17,8 @@ function shift(money: number, served = 20): Score {
 }
 
 describe('useLeaderboard', () => {
+  withMemoryStorage()
+
   it('records a shift, ranks it, and remembers it', () => {
     const board = useLeaderboard()
     board.reset()

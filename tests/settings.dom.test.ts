@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
-import { beforeEach, describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
+import { withMemoryStorage } from './helpers/storage'
 import {
   DEFAULT_SETTINGS,
   loadSettings,
@@ -10,7 +11,7 @@ import {
 import { useSettings } from '../app/composables/useSettings'
 
 describe('settings storage', () => {
-  beforeEach(() => localStorage.clear())
+  withMemoryStorage()
 
   it('defaults to a day shift on regular service', () => {
     expect(loadSettings()).toEqual(DEFAULT_SETTINGS)
@@ -36,6 +37,8 @@ describe('settings storage', () => {
 })
 
 describe('useSettings', () => {
+  withMemoryStorage()
+
   it('paints the shift onto the document and remembers it', () => {
     const settings = useSettings()
     settings.hydrate()

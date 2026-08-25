@@ -52,7 +52,7 @@ const label = computed(() => {
     }"
     :style="{
       left: `${spot.x}%`,
-      top: `${spot.y}%`,
+      '--ty': spot.y,
       '--seats': table.seats,
     }"
     :data-drop="`table:${table.id}`"
@@ -105,8 +105,20 @@ const label = computed(() => {
  * so the composition is identical at every board size.
  */
 .table {
+  top: calc(var(--ty) * 1%);
   padding: calc(0.7 * var(--u));
   touch-action: none;
+}
+
+/*
+ * A phone floor is short, and the order ticket above a guest needs headroom.
+ * Squeeze the 26–76% band the plan is drawn in into 38–69% so the top table
+ * still has room for a two-row ticket above it.
+ */
+@media (max-width: 700px) {
+  .table {
+    top: calc((38 + (var(--ty) - 26) * 0.62) * 1%);
+  }
 }
 
 .table__top {
@@ -116,11 +128,11 @@ const label = computed(() => {
 }
 
 .table__seats {
-  font-size: calc(1.41 * var(--u));
+  font-size: max(10px, calc(1.41 * var(--u)));
 }
 
 .table__mess {
-  font-size: calc(2.63 * var(--u));
+  font-size: max(18px, calc(2.63 * var(--u)));
   animation: wiggle 1.4s steps(2, jump-none) infinite;
 }
 
@@ -131,7 +143,7 @@ const label = computed(() => {
 
 .table__think,
 .table__coin {
-  font-size: calc(2.07 * var(--u));
+  font-size: max(16px, calc(2.07 * var(--u)));
   margin-bottom: calc(0.23 * var(--u));
 }
 
@@ -140,8 +152,8 @@ const label = computed(() => {
 }
 
 .table__meter {
-  width: calc(6.34 * var(--u));
-  --meter-h: calc(0.82 * var(--u));
+  width: max(44px, calc(6.34 * var(--u)));
+  --meter-h: max(6px, calc(0.82 * var(--u)));
 }
 
 /* A hard rectangle around the whole table: a selection cursor, not a glow. */
